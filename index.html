@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>網址轉 QR Code</title>
+  <meta name="description" content="貼上網址，立即產生可掃描、可下載的 QR Code。免費、免註冊，網址不會上傳到任何伺服器。">
+  <meta name="theme-color" content="#E9EDF1">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="網址轉 QR Code">
+  <meta property="og:description" content="貼上網址，立即產生可掃描、可下載的 QR Code。">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="page">
+    <section class="intro">
+      <h1 class="title">網址轉<br>QR Code</h1>
+      <p class="lede">貼上網址，按下轉換，手機一掃就能打開。</p>
+
+      <form id="qr-form" class="form" novalidate>
+        <label for="url-input" class="field-label">網址</label>
+        <input id="url-input" class="url-input" type="url" inputmode="url"
+               autocomplete="url" autocapitalize="off" spellcheck="false"
+               placeholder="https://example.com"
+               aria-describedby="url-hint url-error">
+        <p id="url-hint" class="hint">沒有輸入 https:// 也可以，會自動補上。</p>
+        <p id="url-error" class="error" role="alert" hidden></p>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-primary" id="convert-btn">轉換</button>
+          <button type="button" class="btn btn-secondary" id="reset-btn" disabled>重新轉換</button>
+        </div>
+
+        <details class="settings">
+          <summary>進階設定</summary>
+          <div class="settings-body">
+            <fieldset>
+              <legend>下載尺寸</legend>
+              <div class="segmented">
+                <label><input type="radio" name="size" value="512"><span>512 px</span></label>
+                <label><input type="radio" name="size" value="1024" checked><span>1024 px</span></label>
+                <label><input type="radio" name="size" value="2048"><span>2048 px</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>容錯等級</legend>
+              <div class="segmented">
+                <label><input type="radio" name="ecl" value="L"><span>低</span></label>
+                <label><input type="radio" name="ecl" value="M" checked><span>中</span></label>
+                <label><input type="radio" name="ecl" value="Q"><span>較高</span></label>
+                <label><input type="radio" name="ecl" value="H"><span>高</span></label>
+              </div>
+              <p class="hint" id="ecl-hint"></p>
+            </fieldset>
+          </div>
+        </details>
+      </form>
+    </section>
+
+    <section class="result" aria-labelledby="result-title">
+      <h2 id="result-title" class="visually-hidden">轉換結果</h2>
+
+      <div class="viewfinder" id="viewfinder" data-state="empty">
+        <span class="corner tl" aria-hidden="true"></span>
+        <span class="corner tr" aria-hidden="true"></span>
+        <span class="corner bl" aria-hidden="true"></span>
+        <span class="corner br" aria-hidden="true"></span>
+
+        <div class="ghost" aria-hidden="true">
+          <svg viewBox="0 0 29 29" class="ghost-art">
+            <rect x="0.5" y="0.5" width="6" height="6" rx="1" />
+            <rect x="2.5" y="2.5" width="2" height="2" rx="0.4" />
+            <rect x="22.5" y="0.5" width="6" height="6" rx="1" />
+            <rect x="24.5" y="2.5" width="2" height="2" rx="0.4" />
+            <rect x="0.5" y="22.5" width="6" height="6" rx="1" />
+            <rect x="2.5" y="24.5" width="2" height="2" rx="0.4" />
+          </svg>
+          <p class="ghost-text">QR Code 會出現在這裡</p>
+        </div>
+
+        <div class="qr-slot" id="qr-slot"></div>
+        <span class="scanline" aria-hidden="true"></span>
+      </div>
+
+      <div class="result-meta" id="result-meta" hidden>
+        <p class="encoded">內容：<a id="encoded-link" href="#" target="_blank" rel="noopener noreferrer"></a></p>
+        <div class="downloads">
+          <button type="button" class="btn btn-ghost" id="dl-png">下載 PNG</button>
+          <button type="button" class="btn btn-ghost" id="dl-svg">下載 SVG</button>
+          <button type="button" class="btn btn-ghost" id="copy-img" hidden>複製圖片</button>
+          <button type="button" class="btn btn-ghost" id="share-img" hidden>分享</button>
+        </div>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>QR Code 在你的瀏覽器裡產生，網址不會上傳到任何伺服器。</p>
+    <p>QR Code 是 DENSO WAVE INCORPORATED 的註冊商標。</p>
+  </footer>
+
+  <script src="js/vendor/qrcode.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
